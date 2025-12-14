@@ -1,0 +1,41 @@
+-- Users table
+CREATE TABLE IF NOT EXISTS users (
+    user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT UNIQUE,
+    phone TEXT,
+    user_type TEXT CHECK(user_type IN ('driver','passenger'))
+);
+
+-- Vehicles table
+CREATE TABLE IF NOT EXISTS vehicles (
+    vehicle_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    vehicle_number TEXT,
+    vehicle_type TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Rides table
+CREATE TABLE IF NOT EXISTS rides (
+    ride_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    driver_id INTEGER,
+    source TEXT,
+    destination TEXT,
+    ride_date TEXT,
+    ride_time TEXT,
+    seats_available INTEGER,
+    fare REAL,
+    FOREIGN KEY (driver_id) REFERENCES users(user_id)
+);
+
+-- Bookings table
+CREATE TABLE IF NOT EXISTS bookings (
+    booking_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ride_id INTEGER,
+    passenger_id INTEGER,
+    booking_date TEXT,
+    status TEXT,
+    FOREIGN KEY (ride_id) REFERENCES rides(ride_id),
+    FOREIGN KEY (passenger_id) REFERENCES users(user_id)
+);
